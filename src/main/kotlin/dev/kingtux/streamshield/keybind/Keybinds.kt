@@ -16,7 +16,7 @@ object Keybinds {
         toggle = KeyMappingHelper.registerKeyMapping(
             KeyMapping(
                 "key.stream_shield.toggle",
-                InputConstants.Type.KEYSYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.UNKNOWN.value,
                 CATEGORY,
             ),
