@@ -3,6 +3,7 @@ plugins {
     id("net.fabricmc.fabric-loom")
     kotlin("plugin.serialization")
     java
+    id("com.modrinth.minotaur")
 }
 
 group = property("maven_group")!!
@@ -40,6 +41,22 @@ kotlin {
 }
 
 java {
+}
+
+modrinth {
+    token.set(providers.environmentVariable("MODRINTH_TOKEN"))
+    projectId.set("stream-shield")
+    versionNumber.set(project.version.toString())
+    versionType.set("beta")
+    uploadFile.set(tasks.jar)
+    gameVersions.add(property("minecraft_version").toString())
+    loaders.add("fabric")
+    changelog.set(providers.environmentVariable("LATEST_CHANGE_LOG").orElse(""))
+    dependencies {
+        required.project("fabric-api")
+        required.project("fabric-language-kotlin")
+        optional.project("modmenu")
+    }
 }
 
 tasks {

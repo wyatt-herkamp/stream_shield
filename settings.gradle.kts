@@ -15,6 +15,7 @@ pluginManagement {
         id("net.fabricmc.fabric-loom") version loom_version
         kotlin("jvm") version kotlin_version
         kotlin("plugin.serialization") version kotlin_version
+        id("com.modrinth.minotaur") version "2.10.0"
     }
 }
 
