@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ChatComponentMixin {
 
     @Inject(
-        method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+        method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
         at = @At("HEAD"),
         cancellable = true
     )
@@ -24,8 +24,6 @@ public abstract class ChatComponentMixin {
         GuiGraphicsExtractor graphics,
         Font font,
         int ticks,
-        int mouseX,
-        int mouseY,
         ChatComponent.DisplayMode displayMode,
         boolean changeCursorOnInsertions,
         CallbackInfo ci

@@ -30,8 +30,8 @@ public abstract class ChatScreenMixin extends Screen {
         super(title);
     }
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("HEAD"))
-    private void streamShield$preExtract(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"))
+    private void streamShield$preExtract(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!ObfuscationState.INSTANCE.getEnabled()) {
             return;
         }
@@ -64,15 +64,15 @@ public abstract class ChatScreenMixin extends Screen {
     }
 
     @Redirect(
-        method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+        method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/components/CommandSuggestions;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"
+            target = "Lnet/minecraft/client/gui/components/CommandSuggestions;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
         )
     )
-    private void streamShield$skipSuggestionsPopup(CommandSuggestions instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void streamShield$skipSuggestionsPopup(CommandSuggestions instance, GuiGraphicsExtractor graphics) {
         if (!ObfuscationState.INSTANCE.getEnabled()) {
-            instance.extractRenderState(graphics, mouseX, mouseY);
+            instance.extractRenderState(graphics);
         }
     }
 }

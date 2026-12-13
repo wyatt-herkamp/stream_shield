@@ -5,8 +5,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-import net.minecraft.client.gui.components.debug.DebugScreenEntry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -19,18 +19,23 @@ public abstract class DebugScreenOverlayMixin {
         method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/components/debug/DebugScreenEntries;getEntry(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;"
+            target = "Lnet/minecraft/core/Registry;getValue(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/Object;"
         )
     )
-    private DebugScreenEntry streamShield$filterDebugEntry(Identifier id) {
-        if (ObfuscationState.INSTANCE.getEnabled() && isHiddenEntry(id)) {
+    private Object streamShield$filterDebugEntry(Registry<?> registry, ResourceKey<?> key) {
+        if (ObfuscationState.INSTANCE.getEnabled() && isHiddenEntry(key)) {
             return null;
         }
-        return DebugScreenEntries.getEntry(id);
+        return getValue(registry, key);
     }
 
-    private static boolean isHiddenEntry(Identifier id) {
-        return id.equals(DebugScreenEntries.PLAYER_POSITION)
-            || id.equals(DebugScreenEntries.PLAYER_SECTION_POSITION);
+    @SuppressWarnings("unchecked")
+    private static <T> T getValue(Registry<T> registry, ResourceKey<?> key) {
+        return registry.getValue((ResourceKey<T>) key);
+    }
+
+    private static boolean isHiddenEntry(ResourceKey<?> key) {
+        return key.equals(DebugScreenEntries.PLAYER_POSITION)
+            || key.equals(DebugScreenEntries.PLAYER_SECTION_POSITION);
     }
 }
